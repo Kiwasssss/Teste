@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preload" href="./imagens/original.png" as="image">
+    <meta charset="UTF-8">
+    <title>Horizon Pet Sitter | Professional Dog Care</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium dog sitting, walking, and care services in Winter Garden, Windermere, and Disney Resorts. Peace of mind for you, love for your dog.">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <style>
+        :root {
+            --bege: #f8f1e6;
+            --laranja: #f7b267;
+            --laranja-claro: #ffe5c2;
+            --marrom: #7c5e3c;
+            --marrom-escuro: #4e3a21;
+            --white: #fff;
+            --cinza-claro: #f4f4f4;
+        }
+        html, body {
+        overflow-x: hidden; /* Desativa o scroll horizontal */
+    }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--cinza-claro);
+            color: var(--marrom-escuro);
+            scroll-behavior: smooth;
+            overflow-x: hidden; /* Remove o scroll horizontal */
+* {
+    box-sizing: border-box; /* Inclui padding e bordas no tamanho total dos elementos */
+}
+        }
+        .banner-bg {
+    width: 100vw; /* Garante que o banner ocupe 100% da largura da viewport */
+    min-height: 400px;
+    background: linear-gradient(rgba(40, 30, 10, 0.6), rgba(40, 30, 10, 0.6)), url('./imagens/original.png') center center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: var(--white);
+    padding: 60px 10px;
+    overflow: hidden; /* Evita que o conteúdo ultrapasse os limites */
+    box-sizing: border-box; /* Inclui padding e bordas no tamanho total */
+}
+        /* Centralizar itens no banner */
+.banner-bg-content {
+    margin: 0 auto;
+    max-width: 90%; /* Limita a largura para centralizar melhor */
+}
+
+        .banner-divider {
+            width: cover;
+            height: 60px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, var(--white) 100%);
+            margin-top: -60px;
+            z-index: 2;
+            position: relative;
+            pointer-events: none;
+        }
+        header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 40px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.5s ease; /* Adicionada transição suave */
+}
+
+.hidden-header {
+    transform: translateY(-100%);
+    transition: transform 0.5s ease; /* Suaviza o desaparecimento */
+}
+        .scrolled-header {
+            background: linear-gradient(rgba(40,30,10,0.8), rgba(40,30,10,0.8)), url('./imagens/original.png') center center/cover no-repeat;
+            box-shadow: 0 2px 8px #00000033;
+        }
+        .logo {
+    font-size: 2em;
+    color: var(--white);
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 8px #000a;
+    margin-top: 20px; /* Ajusta o espaçamento superior */
+    position: relative;
+    z-index: 10; /* Garante que o título fique acima de outros elementos */
+}
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-right: 50px;
+        }      
+        nav a {
+            margin: 0 10px;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            padding: 8px 16px;
+            text-shadow: 0 2px 8px #000a;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        nav a:hover {
+            background: var(--laranja);
+            color: var(--white);
+        }
+        section {
+            padding: 60px 20px;
+            text-align: center;
+            scroll-margin-top: 150px;
+        }
+        .banner-bg h1 {
+            font-family: 'Brush Script MT', cursive, sans-serif;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+        }
+        .banner-bg p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+        .banner-bg-content {
+    text-align: center;
+    color: #fff;
+    padding: 60px 20px;
+    max-width: 700px;
+    margin: 0 auto;
+    text-shadow: 0 2px 8px #000a;
+}
+        .banner-bg-content h1 {
+            font-family: 'Brush Script MT', cursive, sans-serif;
+            font-size: 3em;
+        }
+        .banner-bg-content p {
+            font-size: 1.3em;
+            margin-bottom: 18px;
+        }
+        .banner-bg-content .cta-btn {
+            background: var(--laranja);
+            color: var(--white);
+            padding: 14px 36px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 18px;
+            transition: background 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        .banner-bg-content .cta-btn:hover {
+            background: var(--marrom);
+            transform: scale(1.05);
+        }
+        @media (max-width: 600px) {
+    .prev-btn {
+        left: 8px !important;
+        right: auto !important;
+        width: 36px;
+        height: 36px;
+        font-size: 1.3em;
+    }
+    .next-btn {
+        right: 8px !important;
+        left: auto !important;
+        width: 36px;
+        height: 36px;
+        font-size: 1.3em;
+    }
+}
+
+        @media (max-width: 600px) {
+    .modal-content {
+        padding: 8px;
+        border-radius: 12px;
+    }
+    #modal-image {
+        border-radius: 10px;
+        max-width: 98vw;
+        max-height: 60vh;
+    }
+}
+@media (max-width: 600px) {
+    .prev-btn {
+        left: 8px !important;
+        right: auto !important;
+        width: 36px;
+        height: 36px;
+        font-size: 1.3em;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .next-btn {
+        right: 8px !important;
+        left: auto !important;
+        width: 36px;
+        height: 36px;
+        font-size: 1.3em;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .close-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: var(--laranja);
+        color: var(--white);
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        font-size: 1.2em;
+        cursor: pointer;
+        z-index: 1000;
+    }
+}
+        @media (max-width: 700px) {
+    .banner-bg-content { padding: 30px 5px; }
+    .about-section { padding: 24px 10px; }
+    .contact-section { padding: 18px 6px; }
+    .gallery img { width: 98vw; height: 160px; }
+        }
+/* Modal para agendamento */
+#booking-modal .modal-content {
+    background: var(--white); /* Fundo branco */
+    padding: 30px 40px; /* Aumenta o espaçamento interno */
+    border-radius: 10px;
+    max-width: 600px; /* Aumenta a largura máxima do modal */
+    width: 90%; /* Garante que o modal ocupe 90% da largura da tela */
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Sombra para destacar o modal */
+    display: flex;
+    flex-direction: column; /* Garante que os elementos fiquem empilhados verticalmente */
+    align-items: center; /* Centraliza os elementos horizontalmente */
+}
+
+#booking-modal h2 {
+    margin-bottom: 20px; /* Adiciona espaço abaixo do título */
+    color: var(--marrom);
+    font-size: 2em; /* Aumenta o tamanho do título */
+    text-align: center;
+    width: 100%; /* Garante que o título ocupe toda a largura */
+}
+
+#booking-modal label {
+    display: block;
+    margin: 15px 0 5px; /* Adiciona espaço entre os campos */
+    font-weight: bold;
+    color: var(--marrom-escuro);
+    text-align: left;
+    font-size: 1.1em; /* Aumenta o tamanho do texto dos rótulos */
+    width: 100%; /* Garante que o rótulo ocupe toda a largura */
+}
+
+#booking-modal input,
+#booking-modal select {
+    width: 100%; /* Faz os campos ocuparem toda a largura */
+    padding: 12px; /* Aumenta o espaçamento interno */
+    margin-bottom: 20px; /* Adiciona espaço entre os campos */
+    border: 1px solid var(--laranja-claro);
+    border-radius: 5px;
+    font-size: 1.1em; /* Aumenta o tamanho do texto nos campos */
+}
+#booking-modal button.cta-btn {
+    background: linear-gradient(135deg, #f7b267, #ff8c42);
+    color: var(--white);
+    padding: 14px 36px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.3em; /* Aumenta o tamanho do texto do botão */
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#booking-modal button.cta-btn:hover {
+    background: linear-gradient(135deg, #ff8c42, #f7b267);
+    transform: scale(1.05);
+}
+
+/* Esconde o botão de fechar no PC */
+#booking-modal .close-btn {
+    display: none; /* Esconde o botão por padrão */
+}
+
+/* Exibe o botão de fechar apenas em telas menores */
+@media (max-width: 768px) {
+    #booking-modal .close-btn {
+        display: flex; /* Exibe o botão em dispositivos móveis */
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: var(--laranja);
+        color: var(--white);
+        border: none;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        font-size: 1.2em;
+        cursor: pointer;
+        z-index: 1000; /* Garante que o botão fique acima do conteúdo */
+    }
+}
+
+#booking-modal .close-btn:hover {
+    background: var(--marrom);
+}
+.error-message {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 5px;
+    display: none; /* Esconde a mensagem por padrão */
+}
+/* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(40, 30, 10, 0.35); /* Mais suave */
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal img {
+    max-width: 100%; /* Garante que a largura não ultrapasse o contêiner */
+    max-height: 620px; /* Define a altura máxima como 620px */
+    object-fit: contain; /* Garante que a imagem seja redimensionada proporcionalmente */
+    border-radius: 10px; /* Mantém as bordas arredondadas */
+    display: block; /* Remove possíveis margens ou comportamentos inline */
+    margin: 0 auto; /* Centraliza a imagem no modal */
+}
+.flatpickr-day {
+    border-radius: 50%;
+}
+.modal-content {
+    background: #ffe5c2; /* Bege claro */
+    border-radius: 20px;
+    padding: 2px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.10); /* Sombra mais suave */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    max-width: 95vw;
+    max-height: 80vh;
+}
+.prev-btn, .next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--laranja);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 2em;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    opacity: 0.95;
+    transition: background 0.2s, transform 0.2s;
+    z-index: 2;
+}
+.prev-btn:hover, .next-btn:hover {
+    background: var(--marrom);
+    transform: translateY(-50%) scale(1.1);
+}
+.prev-btn { left: 24px; }
+.next-btn { right: 24px; }
+
+.close-btn {
+    display: none; /* Esconde o botão por padrão (PC) */
+}
+.close-btn:hover {
+    background: var(--laranja);
+    transform: scale(1.1);
+}
+
+.prev-btn {
+    left: 10px !important;
+    right: auto !important;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.next-btn {
+    right: 10px !important;
+    left: auto !important;
+    top: 50%;
+    transform: translateY(-50%);
+}
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 60px 0 30px 0;
+            flex-wrap: wrap;
+        }
+        .feature {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 300px;
+            text-align: center;
+            border: 2px solid var(--laranja-claro);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        .feature img {
+            width: 80px;
+            margin-bottom: 20px;
+        }
+        .feature h2 {
+            color: var(--laranja);
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        .feature p {
+            color: var(--marrom-escuro);
+            font-size: 1.1em;
+        }
+        .gallery-section {
+            max-width: 1100px;
+            margin: 60px auto 0 auto;
+            padding: 0 20px;
+        }
+        .gallery-title {
+            text-align: center;
+            color: var(--marrom);
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+        .gallery {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative; /* Necessário para posicionar o botão */
+}
+#modal-image {
+    border: 6px solid #ffe5c2; /* Bege */
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    background: #fff;
+    max-width: 90vw;
+    max-height: 70vh;
+    transition: box-shadow 0.3s, border-color 0.3s;
+}
+.gallery img {
+    width: 260px;
+    height: 180px;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 4px solid #ffe5c2; /* Cor bege */
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.hidden-images img {
+    border: 4px solid #ffe5c2;
+    border-radius: 10px;
+}
+        .gallery img:hover {
+    border-color: var(--marrom); /* Altera a cor da borda ao passar o mouse */
+    transform: scale(1.05); /* Aumenta levemente a imagem ao passar o mouse */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); /* Adiciona sombra */
+}
+        
+        .about-section {
+            background: var(--laranja-claro);
+            border-radius: 18px;
+            max-width: 900px;
+            margin: 60px auto 0 auto;
+            padding: 38px 30px;
+            box-shadow: 0 2px 8px #e6d3b3;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .about-section img {
+            width: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--laranja);
+            box-shadow: 0 2px 8px #e6d3b3;
+            background: var(--white);
+        }
+        .about-text {
+            flex: 1;
+            min-width: 250px;
+            text-align: justify; /* Justifica o texto para melhor leitura */
+            line-height: 1.6; /* Aumenta o espaçamento entre linhas */
+            color: var(--marrom-escuro); /* Garante boa legibilidade */
+        }
+
+        .about-text h3 {
+            color: var(--marrom);
+            text-align: center; /* Centraliza o título */
+            font-size: 1.8em; /* Aumenta o tamanho do título */
+            margin-bottom: 20px; /* Adiciona espaçamento abaixo do título */
+        }
+        .about-text p {
+            font-size: 1.1em;
+            color: var(--marrom-escuro);
+            margin-bottom: 16px; /* Adiciona espaçamento entre os parágrafos */
+        }
+        .read-more-btn {
+            background: var(--laranja);
+            color: var(--white);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+            display: block; /* Garante que o botão fique centralizado */
+            margin: 20px auto 0; /* Centraliza o botão e adiciona espaçamento acima */
+            padding: 12px 24px; /* Ajusta o tamanho do botão */
+            font-size: 1em; /* Mantém o texto do botão legível */
+        }     
+        .more-text p {
+            margin-top: 10px; /* Adiciona espaçamento no texto expandido */
+        }
+        .read-more-btn:hover {
+            background: var(--marrom);
+        }
+        .reviews-section {
+            max-width: 900px;
+            margin: 60px auto 0 auto;
+            padding: 0 20px;
+        }
+        .reviews-title {
+            text-align: center;
+            color: var(--marrom);
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+        .reviews-carousel {
+    display: flex;
+    flex-direction: column; /* Alinha os itens verticalmente */
+    align-items: center; /* Centraliza os itens horizontalmente */
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+        }
+.reviews-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out; /* Transição suave */
+    width: 100%;
+}
+#admin-panel {
+    position: absolute; /* Permite que o painel seja movido */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 10000;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    cursor: grab; /* Indica que o painel pode ser arrastado */
+}
+
+#admin-panel.dragging {
+    cursor: grabbing; /* Altera o cursor durante o arrasto */
+}
+
+/* Adicione ou atualize o CSS para o contêiner do carrossel */
+.gallery-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out; /* Transição suave */
+    width: 100%;
+}
+        .review {
+    min-width: 97%; /* Mantém a largura responsiva */
+    max-width: 800px; /* Define um limite máximo */
+    padding: 40px 30px; /* Aumenta o espaçamento interno */
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px #e6d3b3;
+    font-size: 1.1em; /* Aumenta o tamanho do texto */
+    color: var(--marrom-escuro);
+    border-left: 6px solid var(--laranja);
+    text-align: center;
+    margin: 0 auto; /* Centraliza a caixa */
+}
+        .review .author {
+            margin-top: 18px;
+            font-weight: bold;
+            color: var(--marrom);
+            font-size: 1em;
+        }
+        .carousel-btn-container {
+    display: flex;
+    justify-content: center; /* Centraliza os botões horizontalmente */
+    gap: 10px; /* Espaçamento entre os botões */
+    margin-top: 20px; /* Espaçamento entre os botões e as reviews */
+        }
+.open-carousel-btn {
+    position: absolute;
+    top: calc(50% + 105px); /* Centraliza verticalmente e adiciona 50px para baixo */
+    left: 77%; /* Ajuste para alinhar horizontalmente com a imagem 4 */
+    transform: translate(-50%, -50%); /* Centraliza o botão */
+    background: var(--laranja);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    font-size: 2.5em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: background 0.3s ease;
+    z-index: 10; /* Garante que o botão fique acima das imagens */
+}
+
+.open-carousel-btn:hover {
+    background: var(--marrom);
+}
+
+@media (max-width: 768px) {
+    .open-carousel-btn {
+        display: none; /* Esconde o botão em telas menores */
+    }
+}
+.carousel-btn {
+    background: var(--laranja);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px #e6d3b3;
+    opacity: 1;
+}
+.rating {
+    color: #f7b267; /* Cor das estrelas */
+    font-size: 1.2em;
+    margin-top: 10px;
+}
+.floating-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--laranja);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 1em;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s ease, transform 0.2s ease;
+    z-index: 9999; /* Garante que o botão fique acima de todos os elementos */
+}
+
+.floating-btn:hover {
+    background: var(--marrom);
+    transform: scale(1.05);
+}
+
+.prev-btn {
+    margin-right: 10px; /* Espaçamento entre os botões */
+}
+
+.next-btn {
+    margin-left: 10px; /* Espaçamento entre os botões */
+}
+
+.carousel-btn:hover {
+    background: var(--marrom);
+}
+        .contact-section {
+            background: var(--laranja);
+            color: var(--marrom-escuro);
+            border-radius: 16px;
+            max-width: 700px;
+            margin: 60px auto 0 auto;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 2px 8px #e6d3b3;
+        }
+        .contact-section h3 {
+            margin-bottom: 10px;
+            font-size: 1.5em;
+            color: var(--marrom-escuro);
+        }
+        .contact-section p {
+            font-size: 1.1em;
+        }
+        .contact-info {
+            margin: 18px 0 0 0;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .insta-section {
+            margin: 40px auto 0 auto;
+            text-align: center;
+        }
+        .insta-section img {
+            width: 50px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        .insta-section a {
+            color: var(--marrom);
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 1.1em;
+        }
+        .insta-section a:hover {
+            color: var(--laranja);
+        }
+        footer {
+    width: 100vw; /* Garante que o footer ocupe 100% da largura da viewport */
+    background: var(--marrom);
+    text-align: center;
+    padding: 20px 10px;
+    color: var(--white);
+    margin-top: 40px;
+    font-size: 1em;
+    box-sizing: border-box; /* Inclui padding e bordas no tamanho total */
+    overflow: hidden; /* Evita que o conteúdo ultrapasse os limites */
+}
+        footer a {
+            color: var(--laranja);
+            text-decoration: none;
+            font-weight: bold;
+        }
+            @media (max-width: 768px) {
+    .gallery img {
+        width: 90%; /* Ajusta a largura das imagens na galeria */
+        height: auto; /* Mantém a proporção */
+    }
+
+    .contact-section {
+        padding: 20px 10px; /* Ajusta o padding para telas menores */
+    }
+
+    .insta-section img {
+        margin: 0 auto; /* Centraliza o ícone do Instagram */
+    }
+}
+@media (max-width: 768px) {
+    .banner-bg-content {
+        padding: 20px 10px; /* Reduz o padding para telas menores */
+    }
+
+    @media (max-width: 768px) {
+    .logo {
+        display: none; /* Esconde o título no celular */
+    }
+
+    nav {
+        justify-content: center; /* Centraliza o menu de navegação */
+        margin: 0 auto; /* Garante que o menu fique centralizado */
+    }
+}
+
+    nav a {
+        font-size: 0.9em; /* Reduz o tamanho do texto */
+        padding: 6px 10px; /* Ajusta o espaçamento interno */
+    }
+}
+
+        @media (max-width: 1100px) {
+            .features { flex-direction: column; align-items: center; }
+            .about-section { flex-direction: column; text-align: center; }
+            .about-section img { margin-bottom: 18px; }
+        }
+         /* Responsividade */
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 0.9em;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-banner-bg">
+        <header>
+            <div class="logo">Horizon Pet Sitter</div>
+            <nav>
+                <a href="#services">Services</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#about">About</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+<a href="sms:17046060400?body=Hello,%20I'm%20interested%20in%20your%20pet%20sitting%20services.%20Could%20you%20please%20tell%20me%20more%20about%20availability%20and%20pricing?" 
+   class="floating-btn">
+   Contact Me
+   <a></a>
+   <!-- Botão de Administrador -->
+<button id="admin-button" style="display: none; position: fixed; bottom: 80px; right: 20px; background: var(--marrom); color: var(--white); padding: 12px 20px; border-radius: 30px; font-size: 1em; font-weight: bold; text-decoration: none; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); z-index: 9999; cursor: pointer;">
+    Admin Panel
+</button>
+<!-- Painel de Administrador -->
+<div id="admin-panel" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--white); padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); z-index: 10000; width: 90%; max-width: 400px; text-align: center;">
+    <button id="close-admin-panel" style="position: absolute; top: 10px; right: 10px; background: none; border: none; font-size: 1.5em; cursor: pointer;">×</button>
+    <h3>Admin Panel</h3>
+    <p>Manage availability for Meet & Greet scheduling.</p>
+    <label for="admin-calendar">Manage Availability:</label>
+    <input type="text" id="admin-calendar" placeholder="Select dates to toggle availability">
+    <button id="update-availability" style="margin-top: 10px; padding: 10px 20px; background: var(--laranja); color: var(--white); border: none; border-radius: 5px; cursor: pointer;">Update Availability</button>
+</div>
+<a></a>
+        <!-- Banner de fundo com texto -->
+        <section class="banner-bg">
+    <div class="banner-bg-content">
+        <h1>Premium Dog Sitting & Care</h1>
+        <p>
+            Peace of mind for you, love and comfort for your dog.<br>
+            Serving Winter Garden, Windermere, and Disney Resorts area.<br>
+            Experienced, reliable, and passionate about dogs!
+        </p>
+<button type="button" class="cta-btn" id="open-booking-btn">Book a Meet & Greet</button>
+    </div>
+</section>
+        <div class="banner-divider"></div>
+    </div>
+    <!-- Serviços -->
+    <section class="features" id="services">
+    <div class="feature" data-service="House Sitting">
+        <img src="https://img.icons8.com/ios-filled/100/f7b267/home.png" alt="House Sitting" loading="lazy">
+        <h2>House Sitting</h2>
+        <p>
+            I will stay at your home to care for your pets and ensure your house is secure. Your pets will receive personalized attention and care in their familiar environment.
+        </p>
+    </div>
+    <div class="feature" data-service="Dog Walking">
+        <img src="https://img.icons8.com/ios-filled/100/f7b267/dog-leash.png" alt="Dog Walking" loading="lazy">
+        <h2>Dog Walking</h2>
+        <p>
+            Regular walks tailored to your dog's needs. Safe, fun, and stimulating walks to keep your furry friend happy and healthy.
+        </p>
+    </div>
+    <div class="feature" data-service="Drop-in Visits">
+        <img src="https://img.icons8.com/ios-filled/100/f7b267/dog-bowl.png" alt="Drop-in Visits" loading="lazy">
+        <h2>Drop-in Visits</h2>
+        <p>
+            Quick visits for feeding, play, and potty breaks. Perfect for busy days or when you need a helping hand.
+        </p>
+    </div>
+</section>
+
+    <section class="gallery-section" id="gallery">
+    <div class="gallery-title">Gallery</div>
+    <div class="gallery">
+        <!-- Imagens visíveis na galeria -->
+        <img src="./imagens/Dog 1.png" alt="Dog 1" data-index="0" loading="lazy">
+        <img src="./imagens/Dog 2.png" alt="Dog 2" data-index="1" loading="lazy">
+        <img src="./imagens/Dog 4.png" alt="Dog 4" data-index="2" loading="lazy">
+        <img src="./imagens/Dog 3.png" alt="Dog 3" data-index="3" loading="lazy">
+        <button class="open-carousel-btn">+</button>
+    </div>
+    <!-- Imagens adicionais ocultas -->
+    <div class="hidden-images" style="display: none;">
+        <img src="./imagens/Dog 5.png" alt="Dog 5" data-index="4" loading="lazy">
+        <img src="./imagens/Dog 6.png" alt="Dog 6" data-index="5" loading="lazy">
+        <img src="./imagens/Dog 7.png" alt="Dog 7" data-index="6" loading="lazy">
+        <img src="./imagens/Dog 8.png" alt="Dog 8" data-index="7" loading="lazy">
+        <img src="./imagens/Dog 9.png" alt="Dog 9" data-index="8" loading="lazy">
+        <img src="./imagens/Dog 10.png" alt="Dog 10" data-index="9" loading="lazy">
+        <img src="./imagens/Dog 11.png" alt="Dog 11" data-index="10" loading="lazy">
+        <img src="./imagens/Dog 12.png" alt="Dog 12" data-index="11" loading="lazy">
+    </div>
+</section>
+<!-- Modal para agendamento -->
+<div id="booking-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeBookingModal()">×</button>
+        <h2>Schedule a Meet & Greet</h2>
+        <form id="booking-form">
+    <label for="name">Your Name:</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+    <span id="name-error" class="error-message"></span>
+
+    <label for="service">Select a Service:</label>
+    <select id="service" required>
+        <option value="">Select a Service</option>
+        <option value="House Sitting">House Sitting</option>
+        <option value="Drop-in Visits">Drop-in Visits</option>
+        <option value="Dog Walking">Dog Walking</option>
+    </select>
+    <span id="service-error" class="error-message"></span>
+
+    <label for="date">Select a Date:</label>
+    <input type="text" id="date" placeholder="Select a Date" required>
+    <span id="date-error" class="error-message"></span>
+
+    <label for="time">Select a Time:</label>
+    <input type="time" id="time" required>
+    <span id="time-error" class="error-message"></span>
+
+    <button type="button" class="cta-btn" onclick="sendSMSMessage()">Send via SMS</button>
+</form>
+    </div>
+</div>
+</script></section>
+
+<!-- Modal para exibir as imagens -->
+<div id="image-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <button class="close-btn" aria-label="Close modal">×</button>
+        <button class="prev-btn">❮</button>
+        <img id="modal-image" src="" alt="Gallery Image">
+        <button class="next-btn">❯</button>
+    </div>
+</div>
+
+    <!-- Sobre -->
+    <section class="about-section" id="about">
+    <img src="./imagens/profile.png" alt="Pet Sitter Profile" loading="lazy">
+    <div class="about-text">
+        <h3>About me</h3>
+        <p>
+            Your pet’s new favorite sitter is here. With years of hands-on experience and a passion for personalized care, I make sure every pet feels right at home even when you’re away.
+        </p>
+        <div class="more-text" style="display: none;">
+            <p>
+                Hi there! I'm Claudia from Winter Garden, FL! I'm a professional pet sitter for over a year now and have 9 years of experience with personally taking care of pets.
+            </p>
+            <p>
+                I service dogs with differing personalities like rescues, seniors, and anxiety or special needs dogs. I provide daily reports with pictures, maintain routines, and spend time getting to know the behavior of each pet individually.
+            </p>
+            <p>
+                Whether it's play time, a long walk, or snuggles, I will make your pet feel loved and safe while you're gone. My home is peaceful, fenced, and pet-friendly, and I provide individualized attention to only one client at a time—giving your pet my complete focus.
+            </p>
+            <p>
+                Let's find the perfect care plan for your pet!
+            </p>
+        </div>
+        <button class="read-more-btn">Read More</button>
+    </div>
+</section>
+
+    <!-- Reviews -->
+<section class="reviews-section" id="reviews">
+    <div class="reviews-title">Reviews</div>
+    <div class="reviews-carousel">
+        <div class="reviews-container">
+            <div class="review">
+    <p>I couldn’t be happier with the care and attention Claudia gave to my dog! She was punctual, reliable, and clearly has a natural way with animals. My dog came back happy and well exercised after her walk, and I appreciated the updates and photos she sent. It gave me real peace of mind knowing my dog was in good hands. Highly recommend to anyone looking for a trustworthy and caring dog walker!.</p>
+    <div class="author">— Danekah M.</div>
+    <div class="rating">
+        ★★★★★
+    </div>
+</div>
+            <div class="review">
+                Claudia did an amazing job communicating with us many times throughout the day providing photos as well. Would use her again without hesitation.
+                <div class="author">— Ramon D.</div>
+                <div class="rating">
+        ★★★★★
+    </div>
+            </div>
+            <div class="review">
+                We left our 4 month old puppy for the first time with Claudia. We did not have to worry or stress! Very communicative and receptive to instructions. Would highly recommend!
+                <div class="author">— Riley Jo B.</div>
+                <div class="rating">
+        ★★★★★
+    </div>
+            </div>
+            <div class="review">
+                Claudia sat for our dogs for 3 days while we were at Disney. She was great; great communications, very flexible about scheduling, took lots of pictures, etc. I'd use her again in a second. Thanks!
+                <div class="author">— Mike L.</div>
+                <div class="rating">
+        ★★★★★
+    </div>
+            </div>
+            <div class="review">
+                Claudia was the perfect house sitter for our Shih tzu, Agnes! Agnes can be anxious and Claudia gently worked with her and earned her trust. She taught her better leash walking and recommended a ring camera so we could check her for the few hours she was alone before our daughter got home. I would give her 10 stars if that was an option!
+                <div class="author">— Vickie A.</div>
+                <div class="rating">
+        ★★★★★
+    </div>
+            </div>
+            <div class="review">
+                Claudia was great with our pups and her communication was great as well. We knew that our pups were being well taken care of and loved while we were away. Claudia let us know how things were going and all behaviors that she noticed. She provided updates every visit. We will be using Claudia again to watch our pups when we are away.
+                <div class="author">— Carlie C.</div>
+                <div class="rating">
+        ★★★★★
+    </div>
+            </div>
+            <div class="review">
+                Claudia took great care of my dog, cat, and Guinea pigs while I was away for 5 days…she was a great communicator, had a wonderful attitude, and was punctual. She stayed past her time slot several times to make sure my animals were comfortable…tremendous job!
+                <div class="author">— Russell S.</div>
+                <div class="rating">
+        ★★★★★
+    </div>
+            </div>
+            <div class="review">
+                Claudia really helped us out by agreeing to take care of Flynn last minute on a Saturday. She was very responsive, kind, and I can tell Flynn had a great time. She also sent plenty of pictures which I love. Thanks Claudia!
+                <div class="author">— Tori O.</div>
+                <div class="rating">
+        ★★★★★
+    </div>
+            </div>
+            <div class="review">
+                I recently used Claudia for pet sitting my Ginger and I was extremely satisfied with the service. It’s our 3rd time with her. She always does a great job and I would definitely recommend her to others. I was especially impressed when I forgot my baby’s things/leash in my house and she even provided it for my baby. She is reliable, trustworthy, and goes above and beyond to ensure that your pet is well taken care of. I will definitely be using her services again in the future.
+                <div class="author">— Noreen Mae C.</div>
+                <div class="rating">
+        ★★★★★
+    </div>
+            </div>
+            <div class="review">
+                Claudia W. cared for our Jelly, a miniature golden doodle for three days. Jelly was very happy with Claudia and went in happy and healthy and came out the same. We got pictures and comments from Claudia all along the stay and these pics helped verify how happy Jelly was being their in her apartment. I would 100% recommend Claudia to everybody. Claudia is very conscientious and responsible, on a scale of 10, a 10 in this regard. She is a kind person and obviously loves dogs.
+                <div class="author">— John G.</div>
+                <div class="rating">
+        ★★★★★
+    </div>
+            </div>
+        <!-- Outras reviews -->
+    </div>
+    <div class="carousel-btn-container">
+    <button class="carousel-btn reviews-prev-btn">❮</button>
+    <button class="carousel-btn reviews-next-btn">❯</button>
+</div>
+
+</section>
+    <script>
+        document.getElementById('open-booking-btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    openBookingModal();
+});
+        function updateBodyScroll() {
+    const bookingModal = document.getElementById('booking-modal');
+    const imageModal = document.getElementById('image-modal');
+    const isBookingOpen = bookingModal && bookingModal.style.display === 'flex';
+    const isImageOpen = imageModal && imageModal.style.display === 'flex';
+
+    if (isBookingOpen || isImageOpen) {
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.width = '100%';
+    } else {
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.width = '';
+    }
+}
+        const reviewsContainer = document.querySelector('.reviews-container');
+        const reviewsPrevBtn = document.querySelector('.reviews-prev-btn');
+        const reviewsNextBtn = document.querySelector('.reviews-next-btn');
+        let currentIndex = 0;
+
+        let reviewsCurrentIndex = 0;
+
+function updateReviewsCarousel() {
+    const reviewWidth = reviewsContainer.children[0].offsetWidth;
+    reviewsContainer.style.transform = `translateX(-${reviewsCurrentIndex * reviewWidth}px)`;
+}
+function updateGalleryCarousel() {
+    const imageWidth = galleryContainer.children[0].offsetWidth;
+    galleryContainer.style.transform = `translateX(-${currentIndex * imageWidth}px)`;
+}
+
+// Exibir o painel ao clicar no botão "Admin Panel"
+document.getElementById('admin-button').addEventListener('click', () => {
+    const adminPanel = document.getElementById('admin-panel');
+    adminPanel.style.display = 'block'; // Exibe o painel
+});
+
+// Fechar o painel ao clicar no botão "X"
+document.getElementById('close-admin-panel').addEventListener('click', () => {
+    const adminPanel = document.getElementById('admin-panel');
+    adminPanel.style.display = 'none'; // Oculta o painel
+});
+reviewsPrevBtn.addEventListener('click', () => {
+    if (reviewsCurrentIndex > 0) {
+        reviewsCurrentIndex--;
+        updateReviewsCarousel();
+    }
+});
+
+reviewsNextBtn.addEventListener('click', () => {
+    if (reviewsCurrentIndex < reviewsContainer.children.length - 1) {
+        reviewsCurrentIndex++;
+        updateReviewsCarousel();
+    }
+});
+
+        window.addEventListener('resize', updateCarousel);
+    </script>
+
+    <!-- Contato -->
+    <section class="contact-section" id="contact">
+        <h3>Contact & Booking</h3>
+        <p>
+            Ready to book or have questions? Reach out for availability, rates, or to schedule a free meet & greet!
+        </p>
+        <div class="contact-info">
+            <span>
+    📱 <a href="sms:17046060400?body=Hello,%20I'm%20interested%20in%20your%20pet%20sitting%20services.%20Could%20you%20please%20tell%20me%20more%20about%20availability%20and%20pricing?" 
+    target="_blank" 
+    style="color: var(--marrom); text-decoration: none;">
+        (704) 606-0400
+    </a></span><br>
+            <span>🐾 <a href="https://www.rover.com/members/claudia-w-your-pets-best-friend/?utm_source=sitter_profile_share&utm_medium=ios&utm_campaign=704107982&utm_nooverride=1&fbclid=PAZXh0bgNhZW0CMTEAAaei0L_j4gYPoSIDF-T1DMS6Ie-2nRx6YkqNk9GeHqyu3KyaFSBqBL4J_E4kqA_aem_Pq4Xz538xWndHuQVJO6hmQ&_branch_match_id=1150282255242286415&_branch_referrer=H4sIAAAAAAAAAwXB2xKBQBgA4LdxR2HLYaYxG6GcokblZqfDr5Ja%2B4viwrP7vqyuH8%2BpJGEP%2BRuwF%2FNSautGMUazaxTf80Sz6cXP5CjdZxdPnu9cg9IQcnnLbiQNbO6Yi2XX7S92jmpCd1CdWjUoxL6YrGAtPq%2Fh5hMuHV3oW2IxgxSCshBKZgvif5XhuPWqZP06nq2DmpXHzg%2FhCoh5lbIIefME1A4PwPAPD9PD96YAAAA%3D" target="_blank" style="color:var(--marrom);text-decoration:none;">My Rover</a></span>
+        </div>
+    </section>
+
+    <!-- Instagram -->
+    <div class="insta-section">
+        <img src="https://img.icons8.com/ios-filled/50/f7b267/instagram-new.png" alt="Instagram Icon"  loading="lazy">
+        <div>
+            <a href="https://instagram.com/horizonwest.petsitter" target="_blank">@horizonwest.petsitter</a>
+        </div>
+        <div style="margin-top: 10px; color: var(--marrom-escuro);">
+            Follow on Instagram for updates, photos, and more!
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Horizon Pet Sitter. All rights reserved. | Winter Garden, FL
+    </footer>
+    
+    
+    <script>
+         const header = document.querySelector('header');
+let lastScrollY = window.scrollY;
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) { // Adiciona a classe quando o scroll passa de 50px
+        header.classList.add('scrolled-header');
+    } else {
+        header.classList.remove('scrolled-header');
+    }
+
+    if (window.scrollY > lastScrollY) {
+        // Esconde o header ao rolar para baixo
+        header.classList.add('hidden-header');
+    } else {
+        // Mostra o header ao rolar para cima
+        header.classList.remove('hidden-header');
+    }
+    lastScrollY = window.scrollY;
+});
+document.addEventListener('DOMContentLoaded', () => {
+    if (localStorage.getItem('adminUnlocked') === 'true') {
+        const adminButton = document.getElementById('admin-button');
+        adminButton.style.display = 'block';
+    }
+
+    document.querySelectorAll('.feature[data-service]').forEach(feature => {
+        feature.addEventListener('click', function(e) {
+            e.preventDefault(); // previne qualquer comportamento padrão
+            const service = this.getAttribute('data-service');
+            openBookingModal(service);
+        });
+    });
+});
+
+    document.querySelectorAll('nav a, .cta-btn').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href')?.substring(1);
+            const targetElement = document.getElementById(targetId);
+
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+});
+document.addEventListener('DOMContentLoaded', () => {
+    const openCarouselBtn = document.querySelector('.open-carousel-btn');
+    const modal = document.getElementById('image-modal');
+    const modalImage = document.getElementById('modal-image');
+    const galleryImages = document.querySelectorAll('.gallery img, .hidden-images img');
+    let currentIndex = 0;
+
+    // Abrir o modal ao clicar no botão "+"
+    openCarouselBtn.addEventListener('click', () => {
+        currentIndex = 4; // Começa na primeira imagem do carrossel
+        modalImage.src = galleryImages[currentIndex].src;
+        modal.style.display = 'flex';
+        updateBodyScroll();
+    });
+});
+document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.shiftKey && e.altKey && e.key === 'Z') {
+        const password = prompt('Enter the admin password:');
+        if (password === 'abacate*99') {
+            const adminButton = document.getElementById('admin-button');
+            adminButton.style.display = 'block';
+            localStorage.setItem('adminUnlocked', 'true'); // <-- Salva no localStorage
+            alert('Admin button activated!');
+        } else {
+            alert('Incorrect password!');
+        }
+    }
+});
+
+// Evento para o botão de administrador (abrir painel futuramente)
+document.getElementById('admin-button').addEventListener('click', () => {
+});
+const adminPanel = document.getElementById('admin-panel');
+let isDragging = false;
+let startX, startY, initialX, initialY;
+
+// Inicia o arrasto ao clicar no painel
+adminPanel.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    const rect = adminPanel.getBoundingClientRect();
+    initialX = rect.left;
+    initialY = rect.top;
+    adminPanel.classList.add('dragging'); // Adiciona a classe para alterar o cursor
+    document.body.style.userSelect = 'none'; // Evita seleção de texto durante o arrasto
+});
+
+// Move o painel enquanto o mouse é arrastado
+document.addEventListener('mousemove', (e) => {
+    if (isDragging) {
+        const deltaX = e.clientX - startX;
+        const deltaY = e.clientY - startY;
+        adminPanel.style.left = `${initialX + deltaX}px`;
+        adminPanel.style.top = `${initialY + deltaY}px`;
+        adminPanel.style.transform = 'none'; // Remove o translate para posicionamento absoluto
+    }
+});
+
+// Finaliza o arrasto ao soltar o mouse
+document.addEventListener('mouseup', () => {
+    if (isDragging) {
+        isDragging = false;
+        adminPanel.classList.remove('dragging'); // Remove a classe para restaurar o cursor
+        document.body.style.userSelect = ''; // Restaura a seleção de texto
+    }
+});
+document.addEventListener('DOMContentLoaded', () => {
+    const readMoreBtn = document.querySelector('.read-more-btn');
+    const moreText = document.querySelector('.more-text');
+
+    readMoreBtn.addEventListener('click', () => {
+        if (moreText.style.display === 'none') {
+            moreText.style.display = 'block';
+            readMoreBtn.textContent = 'Read Less';
+        } else {
+            moreText.style.display = 'none';
+            readMoreBtn.textContent = 'Read More';
+        }
+    });
+});
+document.addEventListener('DOMContentLoaded', () => {
+    const galleryImages = document.querySelectorAll('.gallery img, .hidden-images img'); // Inclui imagens visíveis e ocultas
+    const modal = document.getElementById('image-modal');
+    const modalImage = document.getElementById('modal-image');
+    const closeBtn = document.querySelector('.close-btn');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+
+    // Abrir o modal ao clicar em uma imagem
+    galleryImages.forEach((img, index) => {
+    img.addEventListener('click', () => {
+        currentIndex = index;
+        modalImage.src = img.src;
+        modal.style.display = 'flex';
+        updateBodyScroll();
+    });
+});
+
+    // Fechar o modal
+    closeBtn.addEventListener('click', () => {
+        modal.style.display = 'none';
+        updateBodyScroll();
+    });
+
+    // Navegar para a imagem anterior
+    prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+        modalImage.src = galleryImages[currentIndex].src;
+    });
+
+    // Navegar para a próxima imagem
+    nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % galleryImages.length;
+        modalImage.src = galleryImages[currentIndex].src;
+    });
+
+    // Fechar o modal ao clicar fora da imagem
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+            updateBodyScroll();
+        }
+    });
+});
+
+    prevBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + galleryContainer.children.length) % galleryContainer.children.length;
+    updateGalleryCarousel();
+});
+
+nextBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % galleryContainer.children.length;
+    updateGalleryCarousel();
+});
+    </script>
+    <script>
+    AOS.init();
+</script>
+<script>
+    // Array para armazenar as datas indisponíveis
+let unavailableDates = [];
+
+// Array temporário para armazenar as datas selecionadas no Admin Panel
+let tempSelectedDates = [];
+
+// Inicializar o calendário no Admin Panel
+function updateAdminCalendar() {
+    // Destroi o flatpickr anterior, se já existir
+    if (window.adminCalendarInstance && window.adminCalendarInstance.destroy) {
+        window.adminCalendarInstance.destroy();
+    }
+    window.adminCalendarInstance = flatpickr("#admin-calendar", {
+        mode: "multiple",
+        dateFormat: "Y-m-d",
+        minDate: "today",
+        disable: [],
+        defaultDate: unavailableDates,
+        onChange: (selectedDates) => {
+            tempSelectedDates = selectedDates.map(date => date.toISOString().split('T')[0]);
+        },
+        onDayCreate: (dObj, dStr, fp, dayElem) => {
+            const date = dayElem.dateObj;
+            const dateStr = date.toISOString().split('T')[0];
+            const today = new Date();
+            date.setHours(0, 0, 0, 0);
+            today.setHours(0, 0, 0, 0);
+
+            if (dayElem.classList.contains("prevMonthDay") || dayElem.classList.contains("nextMonthDay")) {
+                dayElem.style.backgroundColor = "transparent";
+                dayElem.style.color = "#fff";
+            }
+            else if (date < today) {
+                dayElem.style.backgroundColor = "#fff";
+                dayElem.style.color = "#000";
+            }
+            // Indisponíveis do backend: cinza
+            else if (unavailableDates.includes(dateStr)) {
+                dayElem.style.backgroundColor = "#ccc";
+                dayElem.style.color = "#aaa";
+            }
+            // Disponíveis: verde
+            else {
+                dayElem.style.backgroundColor = "#a8e6a1";
+                dayElem.style.color = "#000";
+            }
+        }
+    });
+}
+
+// Função para carregar as datas indisponíveis do backend
+async function loadUnavailableDates() {
+    try {
+        const response = await fetch('https://backend-1-tbwx.onrender.com/api/unavailable-dates');
+        const data = await response.json();
+        unavailableDates = data.unavailableDates || [];
+        updateAdminCalendar(); // <-- Atualiza o calendário do admin
+        updateBookingCalendar(); // <-- Atualiza o calendário do usuário, se quiser
+    } catch (error) {
+        console.error('Erro ao carregar as datas indisponíveis:', error);
+    }
+}
+
+// Chamar ao carregar a página
+document.addEventListener("DOMContentLoaded", () => {
+    loadUnavailableDates();
+});
+async function loadUnavailableDates() {
+    try {
+        const response = await fetch('https://backend-1-tbwx.onrender.com/api/unavailable-dates');
+        const data = await response.json();
+        unavailableDates = data.unavailableDates || [];
+        updateAdminCalendar();
+        updateBookingCalendar();
+    } catch (error) {
+        console.error('Erro ao carregar as datas indisponíveis:', error);
+    }
+}
+async function updateAvailability() {
+    tempSelectedDates.forEach(date => {
+        if (unavailableDates.includes(date)) {
+            unavailableDates = unavailableDates.filter(d => d !== date);
+        } else {
+            unavailableDates.push(date);
+        }
+    });
+
+    // Agora, envie para o backend só uma vez
+    await fetch('https://backend-1-tbwx.onrender.com/api/unavailable-dates', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ dates: unavailableDates }),
+    });
+
+    updateBookingCalendar(); // Atualiza o calendário instantaneamente
+    console.log('Datas salvas com sucesso!');
+
+    
+  }
+        // Inicializar o calendário no modal de agendamento
+        function updateBookingCalendar() {
+    flatpickr("#date", {
+        dateFormat: "Y-m-d",
+        minDate: "today",
+        disable: unavailableDates,
+        onDayCreate: (dObj, dStr, fp, dayElem) => {
+            const date = dayElem.dateObj;
+            const today = new Date();
+            date.setHours(0, 0, 0, 0);
+            today.setHours(0, 0, 0, 0);
+
+            // Dias de outro mês: números brancos e fundo transparente
+            if (dayElem.classList.contains("prevMonthDay") || dayElem.classList.contains("nextMonthDay")) {
+                dayElem.style.backgroundColor = "transparent";
+                dayElem.style.color = "#fff";
+            }
+            // Dias passados
+            else if (date < today) {
+                dayElem.style.backgroundColor = "#fff";
+                dayElem.style.color = "#000";
+            }
+            // Dias indisponíveis
+            else if (unavailableDates.includes(dayElem.dateObj.toISOString().split('T')[0])) {
+                dayElem.style.backgroundColor = "#ccc";
+                dayElem.style.color = "#aaa";
+            }
+            // Dias disponíveis
+            else {
+                dayElem.style.backgroundColor = "#a8e6a1";
+                dayElem.style.color = "#000";
+            }
+        }
+    });
+}
+// Adicionar evento ao botão "Update Availability"
+document.getElementById("update-availability").addEventListener("click", updateAvailability);
+
+// Fechar o modal ao clicar fora do conteúdo
+document.getElementById('booking-modal').addEventListener('click', (e) => {
+    const modalContent = document.querySelector('#booking-modal .modal-content');
+    if (!modalContent.contains(e.target)) {
+        closeBookingModal();
+    }
+});
+
+// Abrir o modal com o serviço selecionado
+function openBookingModal(service) {
+    const modal = document.getElementById('booking-modal');
+    const serviceSelect = document.getElementById('service');
+
+    // Exibir o modal
+    modal.style.display = 'flex';
+    updateBodyScroll();
+    document.body.style.position = 'fixed'; // Impede o scroll ao usar setas ou barra de rolagem
+    document.body.style.width = '100%'; // Garante que o layout não quebre
+
+    // Selecionar o serviço automaticamente, se fornecido
+    if (service) {
+        serviceSelect.value = service;
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            modal.style.display = 'none';
+        }
+    });
+}
+
+// Fechar o modal e resetar os campos
+function closeBookingModal() {
+    const modal = document.getElementById('booking-modal');
+    modal.style.display = 'none';
+    updateBodyScroll();
+    document.body.style.position = '';
+    document.body.style.width = '';
+    const form = document.getElementById('booking-form'); // Adicione esta linha
+    form.reset();
+    document.querySelectorAll('.error-message').forEach((error) => {
+        error.style.display = 'none';
+    });
+}
+
+    // Resetar o formulário
+    form.reset();
+
+    // Ocultar mensagens de erro
+    document.querySelectorAll('.error-message').forEach((error) => {
+        error.style.display = 'none';
+    });
+
+// Função para prevenir o scroll
+function preventScroll(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    return false;
+}
+    
+    // Enviar mensagem por SMS
+
+function sendSMSMessage() {
+    // Obter os valores dos campos
+    const name = document.getElementById('name').value.trim();
+    const service = document.getElementById('service').value;
+    const date = document.getElementById('date').value.trim();
+    const time = document.getElementById('time').value.trim();
+
+    // Obter os elementos de erro
+    const nameError = document.getElementById('name-error');
+    const serviceError = document.getElementById('service-error');
+    const dateError = document.getElementById('date-error');
+    const timeError = document.getElementById('time-error');
+
+    // Variável para verificar se há erros
+    let hasError = false;
+
+    // Validar o campo "Name"
+    if (!name) {
+        nameError.textContent = 'Please enter your name.';
+        nameError.style.display = 'block';
+        hasError = true;
+    } else {
+        nameError.style.display = 'none';
+    }
+
+    // Validar o campo "Service"
+    if (!service) {
+        serviceError.textContent = 'Please select a service.';
+        serviceError.style.display = 'block';
+        hasError = true;
+    } else {
+        serviceError.style.display = 'none';
+    }
+
+    // Validar o campo "Date"
+    if (!date) {
+        dateError.textContent = 'Please select a date.';
+        dateError.style.display = 'block';
+        hasError = true;
+    } else {
+        dateError.style.display = 'none';
+    }
+
+    // Validar o campo "Time"
+    if (!time) {
+        timeError.textContent = 'Please select a time.';
+        timeError.style.display = 'block';
+        hasError = true;
+    } else {
+        timeError.style.display = 'none';
+    }
+
+    // Se houver erros, interrompa o envio
+    if (hasError) {
+        return;
+    }
+
+    // Criar a mensagem para o SMS
+    const message = `Hello, my name is ${name}. I would like to book a Meet & Greet for the following service:
+- Service: ${service}
+- Date: ${date}
+- Time: ${time}`;
+
+    const phoneNumber = '17046060400'; // Substitua pelo número de telefone para SMS
+    const smsURL = `sms:${phoneNumber}?body=${encodeURIComponent(message)}`;
+
+    // Abrir o aplicativo de SMS
+    window.open(smsURL, '_blank');
+}
+</script>
+</body>
+</html>
