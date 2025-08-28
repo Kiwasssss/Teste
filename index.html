@@ -37,8 +37,8 @@
         }
         .banner-bg {
     width: 100vw; /* Garante que o banner ocupe 100% da largura da viewport */
-    min-height: 400px;
-    background: linear-gradient(rgba(40, 30, 10, 0.6), rgba(40, 30, 10, 0.6)), url('./imagens/original.png') center center/cover no-repeat;
+    min-height: 500px;
+    background: url('./imagens/website-banner-4.png') center center/cover no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -59,7 +59,6 @@
         .banner-divider {
             width: cover;
             height: 60px;
-            background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, var(--white) 100%);
             margin-top: -60px;
             z-index: 2;
             position: relative;
@@ -88,10 +87,9 @@
         }
         .logo {
     font-size: 2em;
-    color: var(--white);
+    color: var(--marrom);
     font-weight: bold;
     letter-spacing: 2px;
-    text-shadow: 0 2px 8px #000a;
     margin-top: 20px; /* Ajusta o espaçamento superior */
     position: relative;
     z-index: 10; /* Garante que o título fique acima de outros elementos */
@@ -105,12 +103,11 @@
         }      
         nav a {
             margin: 0 10px;
-            color: var(--white);
+            color: var(--marrom);
             text-decoration: none;
             font-weight: 600;
             font-size: 1.1em;
             padding: 8px 16px;
-            text-shadow: 0 2px 8px #000a;
             transition: background 0.3s ease, color 0.3s ease;
         }
         nav a:hover {
@@ -1045,13 +1042,6 @@
         <!-- Banner de fundo com texto -->
         <section class="banner-bg">
     <div class="banner-bg-content">
-        <h1>Premium Dog Sitting & Care</h1>
-        <p>
-            Peace of mind for you, love and comfort for your dog.<br>
-            Serving Winter Garden, Windermere, and Disney Resorts area.<br>
-            Experienced, reliable, and passionate about dogs!
-        </p>
-<button type="button" class="cta-btn" id="open-booking-btn">Book a Meet & Greet</button>
     </div>
 </section>
         <div class="banner-divider"></div>
